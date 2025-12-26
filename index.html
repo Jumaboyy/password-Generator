@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Password Generator app</title>
+  </head>
+  
+  <body class="bg-[#08070B]">
+    
+    <h3 class="text-center text-[#817D92] text-[24px] font-bold pt-16">Password Generator</h3>
+
+    <div class="mt-8 pb-10">
+      <div class="w-50 h-14 sm:w-135 max-sm:w-80 lg:h-20 bg-[#24232C] py-5 px-8 flex justify-between mx-auto items-center">
+        <p id="randomPassword" class="text-white opacity-25 text-[32px]">P4$5W0rD!</p>
+        <div class="flex gap-4">
+            <p id="copied" class="text-[#A4FFAF] text-[18px] font-bold hidden">COPIED</p>
+            <img id="copy" class="cursor-pointer active:scale-90 transition duration-100 hover:opacity-40" src="/images/copy.png" alt="Copy">
+        </div>
+        
+      </div>
+
+      <div class="w-50 sm:w-135 max-sm:w-80 bg-[#24232C] mt-6 mx-auto">
+        
+        
+        <div class="flex justify-between pt-6 px-8 font-bold">
+          <h4 class="text-white text-[18px]">Character Length</h4>
+          <p id="length" class="text-[#A4FFAF] text-[32px]">5</p>
+        </div>
+
+        <input id="range" class="cursor-pointer bg-[#1e1e26] outline-none bg-no-repeat bg-size-[50%_100%] bg-linear-to-r from-green-300 to-green-300  mt-4 appearance-none  mx-8 sm:w-[88%] max-sm:w-[80%] h-2 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-green-300  hover:[&::-webkit-slider-thumb]:bg-[#24232C]  [&::-webkit-slider-thumb]:w-7 [&::-webkit-slider-thumb]:h-7 [&::-webkit-slider-thumb]:bg-gray-200 [&::-webkit-slider-thumb]:rounded-full" min='0' max='10'  type="range" />
+
+        <ul class="px-8 text-white mt-8 flex flex-col gap-5">
+            <li class="text-[18px] ">
+                <input type="checkbox" class="" id="uppercase" /> 
+                <label for="uppercase">Include Uppercase Letters</label>
+            </li>
+            <li class="text-[18px] ">
+                <input type="checkbox" id="lowercase" />
+                <label for="lowercase">Include Lowercase Letters</label>
+            </li>
+            <li class="text-[18px] ">
+                <input type="checkbox" id="numbers" />
+                <label for="numbers">Include Numbers</label>
+            </li>
+            <li class="text-[18px] ">
+                <input type="checkbox" id="symbols" />
+                <label for="symbols">Include Symbols</label>
+            </li>
+        </ul>
+
+        <div class="flex justify-between items-center sm:px-8 max-sm:px-4 py-6 w-44 h-14 sm:w-120 max-sm:w-70 lg:h-18 mt-8 mx-auto bg-gray-950">
+            <p class="text-[#817D92]  sm:text-[18px] max-sm:text-[12px] font-bold">STRENGTH</p>
+            <img class="sm:w-16 sm:h-7 max-sm:w-14 max-sm:h-5" id="empty"  src="/images/empty.png" alt="Empty">
+            <img class="hidden sm:w-50 sm:h-7 max-sm:w-30 max-sm:h-5" id="tooWeak" src="/images/too-weak.png" alt="Too Weak">
+            <img class="hidden sm:w-35 sm:h-7 max-sm:w-24 max-sm:h-5" id="weak" src="/images/weak.png" alt="Weak">
+            <img class="hidden sm:w-38 sm:h-7 max-sm:w-24 max-sm:h-5" id="medium" src="/images/medium.png" alt="Medium">
+            <img class="hidden sm:w-38 sm:h-7 max-sm:w-24 max-sm:h-5" id="strong" src="/images/strong.png" alt="Strong">
+        </div>
+
+        <div class="flex justify-center">
+          <button id="generateBtn" class="w-44 h-8 mt-8 mb-8 sm:w-120 max-sm:w-70 max-sm:h-12 sm:h-16 bg-[#A4FFAF] hover:bg-[#24232C] border border-[#A4FFAF] text-black font-bold hover:text-[#A4FFAF] transition duration-200 active:scale-90">
+             GENERATE
+          </button>
+        </div>
+
+        
+      </div>
+    </div>
+
+    <script>
+      const slider = document.getElementById("range");
+
+      function update() {
+        const value = (slider.value / slider.max) * 100;
+        slider.style.backgroundSize = value + "% 100%";
+      }
+      slider.addEventListener("input", update);
+      update();
+    </script>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>
